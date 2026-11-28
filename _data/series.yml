@@ -1,0 +1,7 @@
+# Blog series. A post joins one with front matter
+#   series: <key below>
+# The post layout then links the series name and adds a "Part n of …" box,
+# numbering and linking the posts in date order.
+
+l1-l2:
+  title: "L1 & L2, All Around Us"

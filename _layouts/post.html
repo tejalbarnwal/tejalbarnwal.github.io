@@ -1,37 +1,110 @@
 ---
-layout: page
+layout: default
 ---
+{%- comment -%}
+  Every blog post: a calm single-column essay (styles in assets/css/post.css).
+  Front matter it uses (all optional): subtitle, read_time, comments,
+  series (key in _data/series.yml; adds the series link, a contents box and the series box),
+  toc: true / false (show or hide the contents box; on by default for series posts).
+{%- endcomment -%}
 
-<h1><b>{{ page.title }}</b></h1>
+{%- assign series = nil -%}
+{%- if page.series -%}
+  {%- assign series = site.data.series[page.series] -%}
+  {%- assign parts = site.posts | where: "series", page.series | sort: "date" -%}
+  {%- assign series_start = parts.first -%}
+{%- endif -%}
 
-<p class="post-metadata text-muted">
-  {{ page.date | date_to_long_string }} -  
-  <b>
-  {%- assign words = content | number_of_words -%}
-  {%- if words < 360 -%}
-    less than 1 min read time
-  {%- else -%}
-    {{ words | divided_by: 180 }} mins read time
-  {%- endif -%}
-  </b>
+{%- if page.read_time -%}
+  {%- assign read_time = page.read_time | replace: '-minute read', ' min read' -%}
+{%- else -%}
+  {%- assign minutes = content | strip_html | number_of_words | divided_by: 200 | at_least: 1 -%}
+  {%- assign read_time = minutes | append: ' min read' -%}
+{%- endif -%}
 
-  <br>
+<link rel="stylesheet" href="{{ '/assets/css/post.css' | relative_url }}">
 
-  {%- if page.tags != empty -%}
-    Tags: 
-    {% for tag in page.tags %}
-    <a class="text-decoration-none no-underline" href="{{ tag | slugify | prepend:'/blog/tags#' | relative_url }}">
-      <span class="tag badge badge-pill text-primary border border-primary">{{ tag }}</span>
-    </a>
-    {% endfor %}
-  {%- endif -%}
+<!-- MathJax: kramdown turns $$...$$ into \( \) and \[ \] -->
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['\\(', '\\)']],
+      displayMath: [['\\[', '\\]']],
+      macros: { sgn: '\\operatorname{sign}' }
+    }
+  };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 
-</p>
+<article class="essay col-lg-10 mx-auto">
 
-{{ content }}
+  <header class="essay-header">
+    <h1 class="essay-title">{{ page.title }}</h1>
+    {%- if page.subtitle %}
+    <p class="essay-subtitle">{{ page.subtitle }}</p>
+    {%- endif %}
+    <p class="essay-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>
+      &middot; {{ read_time }}
+      {%- if series %}
+      &middot; <a href="{{ series_start.url | relative_url }}">{{ series.title }}</a>
+      {%- endif %}
+    </p>
+  </header>
 
-{% if page.comments %}
-<div class="pt-5">
-  {% include blog/disqus.html %}
-</div>
-{% endif %}
+  {%- assign show_toc = page.toc -%}
+  {%- if page.toc == nil and series -%}{%- assign show_toc = true -%}{%- endif -%}
+  {%- if show_toc -%}
+    {%- assign sections = content | split: '<h2' -%}
+    {%- if sections.size > 2 %}
+  <nav class="essay-toc" aria-label="In this post">
+    <p class="essay-toc-title">In this post</p>
+    <ul>
+      {%- for section in sections offset: 1 -%}
+        {%- assign head = section | split: '</h2>' | first -%}
+        {%- assign attrs = head | split: '>' | first -%}
+        {%- assign id = attrs | split: 'id="' | last | split: '"' | first -%}
+        {%- assign text = head | remove_first: attrs | remove_first: '>' | strip_html | strip -%}
+        {%- assign mins = section | strip_html | number_of_words | divided_by: 200 | at_least: 1 %}
+      <li><a href="#{{ id }}">{{ text }}</a><span class="essay-toc-min">{{ mins }} min</span></li>
+      {%- endfor %}
+    </ul>
+  </nav>
+    {%- endif -%}
+  {%- endif %}
+
+  {{ content }}
+
+  {%- if series %}
+    {%- for p in parts -%}
+      {%- if p.url == page.url -%}{%- assign here = forloop.index -%}{%- endif -%}
+    {%- endfor -%}
+    {%- assign prev_i = here | minus: 2 -%}
+    {%- assign next_i = here -%}
+  <aside class="essay-series" aria-label="Series">
+    <p class="essay-series-title">Part {{ here }} of {{ series.title }}</p>
+    <ol>
+      {%- for p in parts %}
+      <li>{% if p.url == page.url %}<span aria-current="page">{{ p.title }}</span> <span class="here">(you are here)</span>{% else %}<a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% endif %}</li>
+      {%- endfor %}
+    </ol>
+    <p class="essay-series-nav">
+      {%- if here > 1 %}
+      {%- assign p = parts[prev_i] %}
+      <a class="prev" href="{{ p.url | relative_url }}">&larr; Previous: {{ p.title }}</a>
+      {%- endif %}
+      {%- if parts[next_i] %}
+      {%- assign p = parts[next_i] %}
+      <a class="next" href="{{ p.url | relative_url }}">Next: {{ p.title }} &rarr;</a>
+      {%- endif %}
+    </p>
+  </aside>
+  {%- endif %}
+
+  {%- if page.comments %}
+  <div class="pt-5">
+    {% include blog/disqus.html %}
+  </div>
+  {%- endif %}
+
+</article>
