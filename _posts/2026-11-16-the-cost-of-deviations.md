@@ -23,7 +23,7 @@ Let's start with an example. Nine friends each measure the length of the same ta
 
 $$1,\ 2,\ 3,\ 3.5,\ 3.5,\ 4,\ 4,\ 4,\ 1000$$
 
-The last one is obviously wrong. Somebody meant to type "1.000", or "10", or their pen slipped. Still, the question stands: *if you had to report one number for the table's length, what would it be?*
+The last one is obviously wrong. Somebody probably meant to type "1.000", or "10". Still, the question stands: *if you had to report one number for the table's length, what would it be?*
 
 <figure class="kfig">
   <img src="{{ '/imgs/l1-l2/part2-numberline.svg' | relative_url }}?v=2" alt="The nine measurements on a number line: median 3.5, mode 4, and the mean dragged to about 113.9 by the typo 1000">
@@ -38,11 +38,11 @@ One could report the table's length in three ways: the **mean**, the **median** 
 * **Mode (4):** you choose to believe the value the majority agrees on.
 </div>
 
-These aren't arbitrary recipes then. Rather, each is the <span class="hl">best possible answer</span> under a different rule for grading deviations. We just took a glimpse of these rules. Now let's see them in detail, predict how they'll behave in situations more complex than this really simple one, and learn how to choose between them on purpose.
+These aren't arbitrary recipes then. Rather, each is the <span class="hl">best possible answer</span> under a different rule and different assumptions about the given data points. We just took a glimpse of these rules. Now let's see them in detail, predict how they'll behave in situations more complex than this really simple one, and learn how to choose between them on purpose.
 
 ## Turning a question into an optimisation problem
 
-Before we dive into the rules, let's first understand how asking "what represents my data best?" gets translated into an optimisation problem. Mathematically it means: **assign a number** (a score) to every candidate answer, then put all effort into making that number as small as possible. It boils down to five ingredients. Every time you encounter something to optimise, ask the five questions below. Let's go back to our previous example, the table and the nine friends' measurements, and answer each one for it:
+Before we dive into the rules, let's first understand how asking "what represents my data best?" gets translated into an optimisation problem. Mathematically it means: **assign a number** (a score) to every candidate answer, based on how far it deviates from the data, then put all effort into making that number as small as possible. The candidate with the smallest score is the one that represents the data best; finding it is the optimisation. It boils down to five ingredients. Every time you encounter something to optimise, ask the five questions below. Let's go back to our previous example, the table and the nine friends' measurements, and answer each one for it:
 
 <div class="ktable" markdown="1">
 
@@ -56,13 +56,13 @@ Before we dive into the rules, let's first understand how asking "what represent
 
 </div>
 
-The word **residual** itself means *what is remaining*: the part of each data point that my prediction couldn't explain. It's the <span class="hl">deviation</span> of the data from the model.
+The word **residual** itself means *what is remaining*: the part of each data point that my prediction couldn't explain. It's the <span class="hl">deviation</span> between each data point and the model's prediction: $$r_i = y_i - \hat y_i$$, the data point minus the model's prediction.
 
-The rule $$\rho(r)$$ that turns one residual into a cost is the <span class="hl">loss</span>. That cost is my **grade** for that data point: a penalty, based on how far the prediction from my decision variable deviates from it. $$\rho$$ could be an L2 function, squaring the residual, or an L1 function, taking its absolute value (much more on both soon).
+The rule $$\rho(r)$$ that turns one residual into a cost is the <span class="hl">loss</span>. That cost is my **grade** for that data point: a penalty, based on how far the prediction from my decision variable deviates from the observed data point. $$\rho$$ could be the L2 loss, squaring the residual, or the L1 loss, taking its absolute value (much more on both soon). Added up over all the data points, they give $$J = \lVert r \rVert_2^2$$ and $$J = \lVert r \rVert_1$$: the norms belong to the whole objective $$J$$, while $$\rho$$ is its piece for a single point.
 
-**Why "loss"?** A loss function isn't something special to fitting models. It's a general idea; Wikipedia defines it as *"a function that maps an event or values of one or more variables onto a real number intuitively representing some 'cost' associated with the event."* Whenever we use one to grade residuals, to score them and penalise them in some way, we call it a loss function: its output measures how much the model is *losing*, how far it falls short of the ideal.
+**Why "loss"?** A loss function isn't something special to fitting models. It's a general idea. In Wikipedia's words, *"a loss function or cost function (sometimes also called an error function) is a function that maps an event or values of one or more variables onto a real number intuitively representing some 'cost' associated with the event."* You can see it as a **penalty function**: it determines how you weigh each residual, and how much you penalise it. Its output measures how much the model is *losing*, how far it falls short of the ideal.
 
-The objective adds up the losses, and **optimisation** means finding the decision variable that makes the objective as small as possible: its **minimum**. Sometimes we want to make something as *large* as possible instead, like profit or value. That's fine too: every maximisation problem can be converted into a minimisation problem, and vice versa, because maximising $$f$$ is the same as minimising $$-f$$.
+The objective adds up the losses, and **optimisation** means finding the decision variable that makes the objective as small as possible: its **minimum**. Sometimes we want to make something as *large* as possible instead, like profit or value. That's fine too: every maximisation problem can be converted into a minimisation problem, and vice versa, because maximising $$f$$ is the same as minimising, for example, $$-f$$ (or $$1/f$$, as long as $$f$$ stays positive).
 
 <p style="font-style: italic;" markdown="span">Just a little thought: these questions aren't only for maths. What is given to me? What is my situation? What am I free to choose? Asking that, instead of just complaining about the situation, is itself an optimisation problem. (But it's so difficult to apply in life!)</p>
 
@@ -104,7 +104,7 @@ $$
 
 $$\min_c\ \sum_{i=1}^{9} \rho\big(r_i(c)\big)$$
 
-$$\rho$$ could be the squared (L2) loss, the absolute (L1) loss, …
+$$\rho$$ could be the squared (L2) loss $$\rho(r) = r^2$$, the absolute (L1) loss $$\rho(r) = \lvert r \rvert$$, …
 </div>
 <div class="kbox purple" markdown="1">
 <p class="kbox-title" markdown="span">2. Fitting a line</p>
@@ -312,7 +312,7 @@ For our points: $$A^\top A = \begin{bmatrix} 6 & 4\\ 4 & 4 \end{bmatrix}$$, $$A^
 </div>
 
 <div class="kbox orange" markdown="1">
-<p class="kbox-title" markdown="span">Doubt: when does $$(A^\top A)^{-1}$$ exist?</p>
+<p class="kbox-title" markdown="span">When does $$(A^\top A)^{-1}$$ exist?</p>
 $$A$$ is $$N \times p$$: $$N$$ data points, $$p$$ parameters (here $$4 \times 2$$). $$A^\top A$$ is invertible exactly when the **columns of $$A$$ are linearly independent**. Two things follow:
 
 * **Why $$N \ge p$$?** $$p$$ independent columns need at least $$p$$ rows. One point can't pin down both a slope and an intercept: infinitely many lines pass through it.
@@ -371,7 +371,7 @@ Prediction confirmed ✓! L2 gets torn: $$(1,10)$$ lifts it and $$(10,1)$$ tilts
 
 <div class="kbox pink" markdown="1">
 <p class="kbox-title" markdown="span">Key idea: leverage</p>
-Under L1, a big **residual** buys a point no extra pull: everyone gets one vote. But on the **slope**, each vote is multiplied by that point's $$x_i$$ (remember $$\partial G / \partial m = -\sum_i x_i \sgn(r_i)$$). So a point far out in $$x$$, called a <span class="hl">leverage point</span>, gets a big vote on the slope, and that's true under *any* loss $$\rho$$. Changing the loss can't fix it; you need methods that also limit how much a far-away $$x$$ can count.
+Under L1, a big **residual** buys a point no extra pull. On the **intercept** of the line fit, everyone gets exactly one vote (remember $$\partial G / \partial c = -\sum_i \sgn(r_i)$$). On the **slope** of the line fit, the residual's size still doesn't count, but each vote is multiplied by that point's $$x_i$$ ($$\partial G / \partial m = -\sum_i x_i \sgn(r_i)$$). So a point far out in $$x$$, called a <span class="hl">leverage point</span>, gets a big vote on the slope, and that's true under *any* loss $$\rho$$. Changing the loss can't fix it; you need methods that also limit how much a far-away $$x$$ can count.
 
 This is a different problem from having "many bad points". Bad points have wrong $$y$$ values, so their residuals are big, and L1 handles them by majority vote. A leverage point's trouble is its $$x$$ value: its *lever arm* is long, so even one vote from it moves the line a lot.
 </div>
@@ -402,7 +402,7 @@ The single 10 cm miss is the one that hits the wall, so A is better. L2 agrees: 
 </div>
 <div class="kbox orange" markdown="1">
 <p class="kbox-title" markdown="span">Worked example: which miss is real?</p>
-100 predictions each off by 10 cm, or 99 perfect and one off by 5 m? L1: 10 m vs 5 m, so it prefers the second. L2: 1 m² vs 25 m², so it prefers the first. Which is right depends on whether that 5 m miss is real (use L2) or a glitch (use Huber).
+100 predictions each off by 10 cm, or 99 perfect and one off by 5 m? L1: 10 m vs 5 m, so it prefers the second. L2: 1 m² vs 25 m², so it prefers the first. Which is right depends on whether that 5 m miss is real (use L2) or a glitch (use L1, or the compromise coming up next).
 </div>
 </div>
 
@@ -465,5 +465,5 @@ Requirements stated in words translate into objectives too. The short version: "
 
 <div class="kbox" markdown="1">
 <p class="kbox-title" markdown="span">Coming later</p>
-Some requirements, like "a simple model", ask us to penalise the *parameters* themselves, not just the deviations. Same L1 and L2, brand new job: **regularisation**. And why do squares secretly go with Gaussian noise and absolute values with Laplace noise? That waits for a later post on **estimation**. **Let's find out!!**
+Some requirements, like "a simple model", ask us to penalise the *parameters* themselves, not just the deviations. Same L1 and L2, brand new job: **regularisation**. And one more puzzle: squaring the errors works best when the noise follows a bell curve (Gaussian noise), while taking absolute values works best when the noise has a sharper peak and more occasional big jumps (Laplace noise). Why? That's for a later post on **estimation**. **Let's find out!!**
 </div>
