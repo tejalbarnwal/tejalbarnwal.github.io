@@ -1,50 +1,60 @@
-{%- comment -%} Default Styles {%- endcomment -%}
-{%- assign card_style  = '' -%}
-{%- assign text_style  = 'text-themed' -%}
-{%- assign badge_style = 'badge-dark' -%}
+{%- comment -%}
+  One card of the blog grid: drawing on top, then category, title, description, date.
+  Front matter it uses (all optional):
+    category:  key from _data/categories.yml (sets the chip filter and colour)
+    image:     thumbnail, e.g. /imgs/poems/uljhan.webp (otherwise a plain tile is drawn)
+    series:    key from _data/series.yml (shows the series name as a tag)
+    description, read_time
+{%- endcomment -%}
 
-{%- comment -%} Update Styles {%- endcomment -%}
-{%- if post.style == 'fill' -%}
-  {%- assign card_style = post.color | prepend: 'bg-' -%}
-  {%- if post.color != 'light' -%}
-    {%- assign text_style  = 'text-white' -%}
-    {%- assign badge_style = 'badge-light text-' -%}
-    {%- assign badge_style = badge_style | append: post.color -%}
-  {%- endif -%}
-{%- else -%}
-  {%- assign card_style = post.color | prepend: 'border border-' -%}
-  {%- if post.color -%}
-    {%- assign badge_style =  post.color | prepend: 'badge-' -%}
-  {%- endif -%}
-{%- endif -%}
-
-{%- comment -%} Determine Post URL {%- endcomment -%}
 {%- if post.external_url -%}
   {%- assign post_url = post.external_url -%}
 {%- else -%}
   {%- assign post_url = post.url | relative_url -%}
 {%- endif -%}
-    
-<div class="col-lg-6 my-3 wow animated fadeIn" data-wow-delay=".15s">
-  <a href="{{ post_url }}" class="post card {{ card_style }}">
-    
-    <div class="card-body {{ text_style }}">
-      <h3 class="card-title">{{ post.title }}</h3>
-      <p class="card-text">
-        {% for tag in post.tags %}
-        <span class="badge {{ badge_style }}">{{ tag }}</span>
-        {% endfor %}
-      </p>
-      <p class="card-text">
-        {%- if post.description -%}
-        {{ post.description }}
-        {%- else -%}
-        {{ post.content | truncatewords: 25, "<small><i>  read more...</i></small>" }}
-        {%- endif -%}
-      </p>
-    </div>
-    <div class="card-footer {{ text_style }}">
-      {{ post.date | date_to_long_string }}
-    </div>
-  </a>
-</div>
+
+{%- if post.read_time -%}
+  {%- assign read_time = post.read_time | replace: '-minute read', ' min read' -%}
+{%- else -%}
+  {%- assign minutes = post.content | strip_html | number_of_words | divided_by: 180 | at_least: 1 -%}
+  {%- assign read_time = minutes | append: ' min read' -%}
+{%- endif -%}
+
+{%- assign cat = site.data.categories[post.category] -%}
+{%- assign series = nil -%}
+{%- if post.series -%}{%- assign series = site.data.series[post.series] -%}{%- endif -%}
+
+<a href="{{ post_url }}" class="pcard cat-{{ post.category | default: 'none' }} wow animated fadeIn" data-cat="{{ post.category }}" data-wow-delay=".1s">
+
+  <div class="pcard-thumb">
+    {%- if post.image %}
+    <img src="{{ post.image | relative_url }}" alt="" loading="lazy">
+    {%- else %}
+    <div class="pcard-tile"><i class="fas fa-pen-nib"></i></div>
+    {%- endif %}
+  </div>
+
+  <div class="pcard-meta">
+    {%- if cat %}
+    <span class="pcard-cat">{{ cat.name }}</span>
+    {%- endif %}
+    {%- if series %}
+    <span class="pcard-series">{{ series.title }}</span>
+    {%- endif %}
+  </div>
+
+  <h3 class="pcard-title">{{ post.title }}</h3>
+
+  <p class="pcard-desc">
+    {%- if post.description and post.description != '' -%}
+      {{ post.description }}
+    {%- else -%}
+      {{ post.content | strip_html | truncatewords: 24 }}
+    {%- endif -%}
+  </p>
+
+  <div class="pcard-date">
+    {{ post.date | date: "%-d %b %Y" }} &middot; {{ read_time }}
+  </div>
+
+</a>

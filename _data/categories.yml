@@ -1,0 +1,10 @@
+# Blog categories, in the order their filter chips appear.
+# A post picks one with `category: <key>` in its front matter.
+# Colours live in _sass/_blog.scss (.cat-<key>).
+
+maths:
+  name: Maths
+engineering:
+  name: Engineering
+poetry:
+  name: Poetry

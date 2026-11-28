@@ -1,7 +1,45 @@
-<div class="card-group mt-2">
+{%- comment -%}
+  Blog index: category filter chips over a grid of cards.
+  Categories come from _data/categories.yml; a post joins one with `category:`.
+{%- endcomment -%}
 
-  {% for post in site.posts %}
-    {% include blog/post-card.html %}
-  {% endfor %}
-  
+<div class="pgrid-wrap px-3 mt-4">
+
+  <div class="pchips" role="group" aria-label="Filter posts by category">
+    <button type="button" class="pchip" data-cat="all" aria-pressed="true">All <small>{{ site.posts | size }}</small></button>
+    {%- for c in site.data.categories %}
+      {%- assign n = site.posts | where: "category", c[0] | size -%}
+      {%- if n > 0 %}
+    <button type="button" class="pchip cat-{{ c[0] }}" data-cat="{{ c[0] }}" aria-pressed="false">{{ c[1].name }} <small>{{ n }}</small></button>
+      {%- endif -%}
+    {%- endfor %}
+  </div>
+
+  <div class="pgrid">
+    {%- for post in site.posts %}
+      {% include blog/post-card.html %}
+    {%- endfor %}
+  </div>
+
 </div>
+
+<script>
+  (function () {
+    var chips = document.querySelector(".pchips");
+    if (!chips) return;
+    chips.addEventListener("click", function (e) {
+      var chip = e.target.closest(".pchip");
+      if (!chip) return;
+      var cat = chip.getAttribute("data-cat");
+      chips.querySelectorAll(".pchip").forEach(function (c) {
+        c.setAttribute("aria-pressed", String(c === chip));
+      });
+      document.querySelectorAll(".pgrid .pcard").forEach(function (card) {
+        card.hidden = !(cat === "all" || card.getAttribute("data-cat") === cat);
+      });
+      // cards fade in on scroll (WOW.js); cards that just moved up into view
+      // were never scrolled to, so ask it to check again
+      window.dispatchEvent(new Event("scroll"));
+    });
+  })();
+</script>
