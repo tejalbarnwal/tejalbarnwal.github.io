@@ -14,8 +14,8 @@ repository          : tejalbarnwal/tejalbarnwal.github.io    # Change to <your-u
 remote_theme        : YoussefRaafatNasry/portfolYOU
 
 
-### End of every blog post (subscribe / book-a-session block) ###
-# Leave one empty ("") to hide that line; leave both empty to hide the block.
+### End of series posts (one-line Substack invite) ###
+# Leave empty ("") to hide it. booking_url is not used for now.
 substack_url        : "https://theradiantbee.substack.com/"
 booking_url         : ""
 

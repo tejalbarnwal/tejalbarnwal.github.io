@@ -6,8 +6,8 @@ layout: default
   Front matter it uses (all optional): subtitle, read_time, comments,
   series (key in _data/series.yml; adds the series link, a contents box and the series box),
   toc: true / false (show or hide the contents list; on by default for series posts),
-  cta: false (hide the subscribe / booking block that ends every post;
-  its links are substack_url and booking_url in _config.yml).
+  cta: false (hide the one-line Substack invite that ends series posts;
+  its link is substack_url in _config.yml).
 {%- endcomment -%}
 
 {%- assign series = nil -%}
@@ -120,6 +120,13 @@ layout: default
 
   {{ content }}
 
+  {%- comment -%} series posts only: one plain sentence (link is substack_url in _config.yml;
+  an empty string is still "true" in Liquid, so compare explicitly) {%- endcomment -%}
+  {%- assign substack = site.substack_url | default: "" | strip -%}
+  {%- if series and substack != "" and page.cta != false %}
+  <p class="essay-subscribe">If you would like the next part in your inbox, you can <a href="{{ substack }}">subscribe on Substack</a>.</p>
+  {%- endif %}
+
   {%- if series %}
     {%- for p in parts -%}
       {%- if p.url == page.url -%}{%- assign here = forloop.index -%}{%- endif -%}
@@ -146,21 +153,6 @@ layout: default
   </aside>
   {%- endif %}
 
-  {%- unless page.cta == false %}
-  {%- comment -%} an empty string is still "true" in Liquid, so compare explicitly {%- endcomment -%}
-  {%- assign substack = site.substack_url | default: "" | strip -%}
-  {%- assign booking = site.booking_url | default: "" | strip -%}
-  {%- if substack != "" or booking != "" %}
-  <aside class="kbox essay-cta" aria-label="Keep in touch">
-    {%- if substack != "" %}
-    <p>Enjoyed this? Get {% if series %}the next part{% else %}new posts{% endif %} by email &rarr; <a href="{{ substack }}">Subscribe</a></p>
-    {%- endif %}
-    {%- if booking != "" %}
-    <p>Learning this for a course or a robotics project? &rarr; <a href="{{ booking }}">Book a session with me</a></p>
-    {%- endif %}
-  </aside>
-  {%- endif %}
-  {%- endunless %}
 
   {%- if page.comments %}
   <div class="pt-5">

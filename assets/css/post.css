@@ -355,9 +355,7 @@
 .essay-series-nav .next { margin-left: auto; text-align: right; }
 
 /* ---------- subscribe / book-a-session block (styled like the notes) ---------- */
-.essay .essay-cta { margin-top: 2rem; }
-.essay .essay-cta p { margin: 0; }
-.essay .essay-cta p + p { margin-top: 0.5rem; }
+.essay .essay-subscribe { margin-top: 2rem; }
 
 /* ---------- phones ---------- */
 @media (max-width: 575.98px) {
