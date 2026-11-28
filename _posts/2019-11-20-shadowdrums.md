@@ -1,5 +1,7 @@
 ---
 title: Shadow Drums
+category: engineering
+image: /imgs/thumbs/shadow-drums.webp
 tags: [Documentation]
 style: fill
 color: warning

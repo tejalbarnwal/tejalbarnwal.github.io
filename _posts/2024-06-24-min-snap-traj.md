@@ -1,5 +1,7 @@
 ---
 title: Documentation for min-snap trajectory
+category: engineering
+image: /imgs/thumbs/min-snap-trajectory.svg
 tags: [Documentation]
 style: fill
 color: info

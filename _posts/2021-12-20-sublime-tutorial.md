@@ -1,5 +1,7 @@
 ---
 title: Sublime and Tmux Shortcuts
+category: engineering
+image: /imgs/thumbs/sublime-tmux-shortcuts.svg
 tags: [Software Development]
 style: fill
 color: dark
