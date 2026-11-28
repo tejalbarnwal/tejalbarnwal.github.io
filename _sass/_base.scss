@@ -25,3 +25,52 @@ body {
     color: $text-white !important;
   }
 }
+
+// Polaroid print style, used by pages/about.md (layout lives in that page).
+.pol {
+  [data-theme="light"] & { --print: #ffffff; --print-shadow: rgba(0, 0, 0, 0.18); --print-ink: #343a40; }
+  [data-theme="dark"] &  { --print: #f4f1ea; --print-shadow: rgba(0, 0, 0, 0.55); --print-ink: #343a40; }
+}
+
+.pol {
+  position: absolute;
+  margin: 0;
+  padding: 7px 7px 26px;
+  background: var(--print);
+  box-shadow: 0 6px 18px var(--print-shadow);
+  transform: rotate(var(--r));
+  transition: transform 0.25s ease;
+
+  &:hover {
+    transform: rotate(0deg) scale(1.08);
+    z-index: 5;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+  }
+
+  figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 3px;
+    text-align: center;
+    color: var(--print-ink);
+    font-weight: 600;
+    font-size: 0.8rem;
+    line-height: 1.2;
+  }
+}
+
+.pol.tall img { aspect-ratio: 3 / 4; }
+.pol.land img { aspect-ratio: 4 / 3; }
+.pol.wide img { aspect-ratio: 3 / 2; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pol {
+    transition: none;
+  }
+}
