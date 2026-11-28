@@ -18,6 +18,9 @@
   <title>{{ title }}</title>
   <meta name="description" content="{{ description }}">
 
+  <!-- RSS/Atom feed link (jekyll-feed) -->
+  {% feed_meta %}
+
   <link rel="shortcut icon" type="image/x-icon" href="{{ '/assets/favicon.ico' | relative_url }}">
 
   <!-- Theme style -->
