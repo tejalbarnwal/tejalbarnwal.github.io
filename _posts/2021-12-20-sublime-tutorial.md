@@ -8,48 +8,82 @@ color: dark
 description: Everyday key shortcuts that I use
 ---
 
+## Sublime Text
 
-# Sublime Shortcuts to use
+<div class="ktable" markdown="1">
 
-* Cntrl + mouse right click : multiple cursor
-* Cntrl + d : select next occurence of word that you had selected
-* Slect on thing hold on cntrl and select other : now we can copy paste multiple
-* Cntrl + p : go to anything ( get preview of files that you had visited earlier)
-* Cntrol + p + : -> allow to navigate tot he line number
-* Cntrl +  shift + p -> set the syntax of the file that you want to
-* F3 : find next
-* Shift + F3 : find previous
-* cntrl + shift + F : find in files <br>
-Other Resources : <br>
-[Other short notes 1](https://w3codemasters.in/sublime-text-split-screen/) <br>
-[Short Notes 2](https://generalassemb.ly/blog/sublime-text-3-tips-tricks-shortcuts/#:~:text=If%20you%20want%20to%20split,new%20group%20inside%20a%20pane.)
+| Shortcut | What it does |
+|:--|:--|
+| <kbd>Ctrl</kbd> + right-click | add another cursor (multiple cursors) |
+| <kbd>Ctrl</kbd> + <kbd>D</kbd> | select the next occurrence of the word you selected |
+| select one thing, hold <kbd>Ctrl</kbd>, select another | now you can copy and paste several selections at once |
+| <kbd>Ctrl</kbd> + <kbd>P</kbd> | Go to Anything: preview the files you visited earlier |
+| <kbd>Ctrl</kbd> + <kbd>P</kbd>, then type <kbd>:</kbd> | jump to a line number |
+| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd> | Command Palette, e.g. to set the syntax of the file |
+| <kbd>F3</kbd> | find next |
+| <kbd>Shift</kbd> + <kbd>F3</kbd> | find previous |
+| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd> | find in files |
 
-# Tmux Shortcuts to use (based on my `~/.tmux.conf`)
+</div>
 
-1. Start new with session name: `tmux new -s myname`
-2. Attach to the named session: `tmux a -t myname`
-3. List sessions: `tmuz ls`
-4. Kill session: `tmux kill-session -t myname`
-5. Prefix I use: `C-a`
-* Shortcuts with Windows:
-	* Create window:`c`
-	* List Windows: `w`
-	* Next Window: `n`
-	* Previous Window: `p`
-	* Find Window: `f`
-	* Rename Window: `,`
-	* Kill Window: `&`
+More short notes:
 
-* Shortcuts with panes:
-	* Vertical Split: `|`
-	* Horizontal Split: `_`
+* [Sublime Text split screen](https://w3codemasters.in/sublime-text-split-screen/)
+* [Sublime Text 3 tips, tricks and shortcuts](https://generalassemb.ly/blog/sublime-text-3-tips-tricks-shortcuts/#:~:text=If%20you%20want%20to%20split,new%20group%20inside%20a%20pane.)
 
-* Switch Panes with `Alt+ <arror_keys>`
-* Incse you face incompatiblity with agnoster theme and tmux, use `tmux -u` to intiate tmux
+## Tmux (based on my `~/.tmux.conf`)
 
-## Resources
-1. https://gist.github.com/MohamedAlaa/2961058
-2. https://tmuxcheatsheet.com/
-3. https://www.hamvocke.com/blog/a-guide-to-customizing-your-tmux-conf/
-4. https://github.com/gpakosz/.tmux/blob/master/.tmux.conf
+The prefix I use is <kbd>Ctrl</kbd> + <kbd>A</kbd> (`C-a`). "Prefix, then <kbd>c</kbd>" means: press <kbd>Ctrl</kbd> + <kbd>A</kbd>, let go, then press <kbd>c</kbd>.
 
+### Sessions
+
+<div class="ktable" markdown="1">
+
+| Command | What it does |
+|:--|:--|
+| `tmux new -s myname` | start a new session named *myname* |
+| `tmux a -t myname` | attach to the session named *myname* |
+| `tmux ls` | list sessions |
+| `tmux kill-session -t myname` | kill a session |
+
+</div>
+
+### Windows (prefix, then…)
+
+<div class="ktable" markdown="1">
+
+| Key | What it does |
+|:--|:--|
+| <kbd>c</kbd> | create a window |
+| <kbd>w</kbd> | list windows |
+| <kbd>n</kbd> | next window |
+| <kbd>p</kbd> | previous window |
+| <kbd>f</kbd> | find a window |
+| <kbd>,</kbd> | rename the window |
+| <kbd>&amp;</kbd> | kill the window |
+
+</div>
+
+### Panes
+
+<div class="ktable" markdown="1">
+
+| Key | What it does |
+|:--|:--|
+| prefix, then <kbd>&#124;</kbd> | vertical split |
+| prefix, then <kbd>_</kbd> | horizontal split |
+| <kbd>Alt</kbd> + arrow keys | switch between panes |
+
+</div>
+
+<div class="kbox" markdown="1">
+<p class="kbox-title" markdown="span">Tip</p>
+In case you face an incompatibility between the agnoster theme and tmux, use `tmux -u` to start tmux.
+</div>
+
+### Resources
+
+* [tmux shortcuts & cheatsheet](https://gist.github.com/MohamedAlaa/2961058) (GitHub gist)
+* [Tmux cheat sheet & quick reference](https://tmuxcheatsheet.com/)
+* [A guide to customizing your tmux.conf](https://www.hamvocke.com/blog/a-guide-to-customizing-your-tmux-conf/) (Ham Vocke)
+* [Oh my tmux! `.tmux.conf`](https://github.com/gpakosz/.tmux/blob/master/.tmux.conf) (gpakosz on GitHub)

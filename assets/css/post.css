@@ -138,6 +138,22 @@
   margin: 0 0 1.4em;
 }
 .essay code { font-size: 0.9em; }
+/* keyboard keys: small key caps in the body font (Bootstrap's default is a dark block) */
+.essay kbd {
+  display: inline-block;
+  font-family: inherit;
+  font-size: 0.8em;
+  font-weight: 600;
+  line-height: 1.4;
+  color: inherit;
+  background: var(--e-code);
+  border: 1px solid var(--e-line);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  box-shadow: none;
+  padding: 0.05em 0.45em;
+  white-space: nowrap;
+}
 .essay :not(pre) > code { background: var(--e-code); border-radius: 4px; padding: 0.1em 0.35em; color: inherit; }
 
 /* ---------- figures: centred, full column width at most, small muted caption ---------- */
