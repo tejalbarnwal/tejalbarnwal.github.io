@@ -13,8 +13,8 @@
   --e-figure: transparent;
   --e-page: #ffffff;
 
-  /* the one container that sets the text width (80ch: ~900px, as wide as the old theme column) */
-  max-width: 80ch;
+  /* the one container that sets the text width (68ch: ~770px, about 80 characters a line) */
+  max-width: 68ch;
   margin: 3rem auto 4rem;
   color: var(--e-text);
   font-size: 1.125rem;
