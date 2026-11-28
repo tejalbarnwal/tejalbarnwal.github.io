@@ -65,7 +65,9 @@ layout: default
         {%- assign attrs = head | split: '>' | first -%}
         {%- assign id = attrs | split: 'id="' | last | split: '"' | first -%}
         {%- assign text = head | remove_first: attrs | remove_first: '>' | strip_html | strip -%}
-        {%- assign mins = section | strip_html | number_of_words | divided_by: 200 | at_least: 1 %}
+        {%- comment -%} ~200 words a minute, rounded; under 150 words reads as "< 1 min" {%- endcomment -%}
+        {%- assign words = section | strip_html | number_of_words -%}
+        {%- if words < 150 -%}{%- assign mins = '&lt; 1' -%}{%- else -%}{%- assign mins = words | times: 1.0 | divided_by: 200 | round -%}{%- endif %}
       <li><a href="#{{ id }}">{{ text }}</a><span class="essay-toc-min">{{ mins }} min</span></li>
       {%- endfor %}
     </ul>

@@ -14,7 +14,7 @@ description: "Two numbers that score a fitted model's errors, MAE and RMSE, and 
 
 We are surrounded by a plethora of engineering marvels and challenges, offering great examples and potential for improvement and optimisation: from something as simple as people's health schedules to determining the shape of a giant A380 aircraft wing. The modern world works on one word doing all the heavy lifting for us: <span class="hl">OPTIMISATION</span>. The word itself reflects the idea of improving, and continually improving, toward perfection, much like our human instincts for many things.
 
-And once you start looking, two characters keep showing up all over this world: **L1** and **L2**. This series is going to take a short tour (sometimes detours XD) through the four places I keep bumping into them.
+And here's the surprising part. Once you start looking, the same two characters keep showing up everywhere, each time in a different form: the **L1** and **L2** norms. This series is going to take a short tour (sometimes detours XD) through the four places I keep bumping into them.
 
 <div class="kbox orange" markdown="1">
 <p class="kbox-title" markdown="span">TL;DR of the series</p>
@@ -31,12 +31,12 @@ Choosing an objective function is choosing, in a way, **what kind of errors made
 ## First: scoring vs. shaping
 {: .purple}
 
-Before we go deep into choosing which function to use for minimisation, let us first talk about how to **score** the errors our model's output is gonna give.
+Before we go deep into choosing which objective to optimise, and which model to fit, let us first talk about how to **score** the deviations (errors) our model's output is gonna give.
 
 * A <span class="hl">metric</span> reports a model's error. Metrics describe a finished, fitted model. **(This post.)**
 * A <span class="hl">loss</span> is the function we choose to shape the model. **(Next post: [The Cost of Deviations]({{ site.baseurl }}{% post_url 2026-11-16-the-cost-of-deviations %}).)**
 
-Two of the most common metrics are **MAE** and **RMSE**. For an error vector $$e \in \mathbb{R}^n$$ given by $$(e_1, e_2, \dots, e_n)$$:
+Here we discuss the two metrics built on the L1 and L2 norms: **MAE** and **RMSE**. You'll see them quite often, for example whenever different SLAM algorithms are compared on the same datasets. For an error vector $$e \in \mathbb{R}^n$$ given by $$(e_1, e_2, \dots, e_n)$$:
 
 <div class="kgrid" markdown="1">
 <div class="kbox green" markdown="1">
@@ -59,7 +59,7 @@ We will try to go beyond these mere formula definitions and understand qualitati
 
 ## Five models, five mistakes each
 
-There are 5 fitted models, and here are the errors each one makes on the same 5 data points:
+Take the same 5 data points and 5 different fitted models. Each model gives rise to a different set of error values on those points:
 
 <div class="ktable" markdown="1">
 
@@ -96,7 +96,7 @@ There are 5 fitted models, and here are the errors each one makes on the same 5 
 
 Look at A, B and C. All have the same MAE, but looking at the error values, they still feel different. A is steady. B wobbles. C is perfect four times, then makes one huge blunder.
 
-If we look at RMSE, it captures this quite interestingly well: $$\text{RMSE}_A = 3 < \text{RMSE}_B \approx 3.32 < \text{RMSE}_C \approx 6.71$$. The larger the variation, the more RMSE picks it up. RMSE is exactly meant to capture this difference. <span class="hl">RMSE dislikes big mistakes being made.</span>
+If we look at RMSE, it captures this quite interestingly well: $$\text{RMSE}_A = 3 < \text{RMSE}_B \approx 3.32 < \text{RMSE}_C \approx 6.71$$. The larger the variation, the more RMSE picks it up. <span class="hl">RMSE dislikes big mistakes being made.</span>
 
 <div class="kbox orange" markdown="1">
 <p class="kbox-title" markdown="span">Fun fact: why does this happen?</p>
@@ -141,8 +141,8 @@ Now look at A, D and E. All have the same RMSE. But when you look at the data, t
 
 <div class="kgrid" markdown="1">
 <div class="kbox pink" markdown="1">
-<p class="kbox-title" markdown="span">A surgeon: use RMSE</p>
-A practising surgeon should be judged on RMSE, not MAE. One mistake can be fatal.
+<p class="kbox-title" markdown="span">A surgical robot: use RMSE</p>
+When a surgical robot positions its tool, lots of tiny errors are harmless, but a single large one can be fatal. Judge its precision on RMSE, not MAE, so that one big miss counts.
 </div>
 <div class="kbox green" markdown="1">
 <p class="kbox-title" markdown="span">Airline delays: use MAE</p>
@@ -162,9 +162,9 @@ Both MAE and RMSE indicate the typical size of the error in their own ways. But 
 
 <div class="kratio">
   <span class="m" style="left:0%">A</span>
-  <span class="m" style="left:8.6%; top:-50px">B</span>
+  <span class="m" style="left:8.6%">B</span>
   <span class="m" style="left:12.4%">D</span>
-  <span class="m" style="left:100%">C, E</span>
+  <span class="m end" style="left:100%">C, E</span>
 </div>
 <div class="kratio-labels">
   <div><strong>RMSE/MAE = 1</strong><br>all mistakes the same size</div>
