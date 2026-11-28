@@ -13,8 +13,8 @@
   --e-figure: transparent;
   --e-page: #ffffff;
 
-  /* the one container that sets the text width (68ch: ~770px, about 80 characters a line) */
-  max-width: 68ch;
+  /* the one container that sets the text width (79ch: ~890px, about 95 characters a line) */
+  max-width: 79ch;
   margin: 3rem auto 4rem;
   color: var(--e-text);
   font-size: 1.125rem;
