@@ -14,6 +14,12 @@ repository          : tejalbarnwal/tejalbarnwal.github.io    # Change to <your-u
 remote_theme        : YoussefRaafatNasry/portfolYOU
 
 
+### End of every blog post (subscribe / book-a-session block) ###
+# Leave one empty ("") to hide that line; leave both empty to hide the block.
+substack_url        : ""
+booking_url         : ""
+
+
 ### Plugins ###
 plugins:
   - jemoji

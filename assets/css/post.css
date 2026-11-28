@@ -13,11 +13,11 @@
   --e-figure: transparent;
   --e-page: #ffffff;
 
-  /* width: the theme's col-lg-10 column (set in _layouts/post.html), same as before */
-  margin-top: 3rem;
-  margin-bottom: 4rem;
+  /* the one container that sets the text width (80ch: ~900px, as wide as the old theme column) */
+  max-width: 80ch;
+  margin: 3rem auto 4rem;
   color: var(--e-text);
-  font-size: 1.1rem;
+  font-size: 1.125rem;
   line-height: 1.75;
   overflow-wrap: break-word;
 }
@@ -90,15 +90,15 @@
   color: inherit;
   padding: 0.9rem 1.2rem;
   margin: 1.6rem 0;
-  font-size: 1.02rem;
+  font-size: inherit;           /* same size as the body text */
   text-align: left;
 }
 .essay .kbox > :last-child,
 .essay blockquote > :last-child { margin-bottom: 0; }
 .essay .kbox .kbox-title { color: inherit; font-weight: 600; margin-bottom: 0.4rem; }
 .essay .kgrid { display: block; }                 /* side-by-side boxes stack in one column */
-.essay .krule .big { font-weight: 600; font-size: 1.1rem; line-height: 1.4; }
-.essay .krule .small { margin-top: 0.25rem; }
+.essay .krule .big { font-weight: 600; font-size: inherit; line-height: inherit; }
+.essay .krule .small { font-size: inherit; margin-top: 0.25rem; }   /* Bootstrap's .small is 80% */
 
 /* ---------- tables ---------- */
 .essay .ktable { overflow-x: auto; margin: 1.6rem 0; }
@@ -210,9 +210,42 @@
   margin: 1.2em 0 !important;
   overflow-x: auto;
   overflow-y: hidden;
+  padding: 0.3em 0;            /* room for glyphs that poke outside MathJax's box */
   max-width: 100%;
 }
-.essay mjx-container:not([display="true"]) { white-space: nowrap; }
+/* a bracket or closing punctuation glued to its formula (see _layouts/post.html) */
+.essay .mjx-glue { white-space: nowrap; }
+/* ...unless the formula itself needs its own scrolling line */
+.essay .mjx-glue:has(> .mjx-wide) { white-space: normal; }
+
+/* an inline formula wider than the column (marked .mjx-wide by the script in
+   _layouts/post.html) gets its own line and scrolls, instead of widening the page */
+.essay mjx-container.mjx-wide {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.3em 0;
+}
+/* plain tables (not wrapped in .ktable) scroll on their own too */
+.essay table { display: block; max-width: 100%; overflow-x: auto; }
+.essay .ktable table { display: table; }
+.essay img { max-width: 100%; height: auto; }
+
+/* ---------- breakout: equations, figures and tables may be wider than the text ----------
+   Up to 900px (never wider than the screen), centred on the same axis as the text.
+   Only top-level ones: an equation inside a note stays inside the note.
+   (Placed after the maths rules: same specificity, so the later !important wins.) */
+.essay > mjx-container[display="true"],
+.essay > .kfig,
+.essay > figure:not(.poem-art),
+.essay > .ktable,
+.essay > table {
+  width: min(900px, 100vw - 2rem);
+  max-width: none;
+  margin-left: calc(50% - min(450px, 50vw - 1rem)) !important;
+  margin-right: 0 !important;
+}
 
 /* ---------- in-text charts kept from the original posts (figures, so they keep their colours) ---------- */
 .essay .c-blue   { --fg: #3D9BE9; }
@@ -241,9 +274,21 @@
 .essay .kvote .bar span { display: flex; align-items: center; justify-content: center; color: #fff; white-space: nowrap; overflow: hidden; }
 
 /* ---------- "In this post": the sections as stops on a route ----------
-   A thin line joins one dot per section; each stop shows its reading time. */
+   A thin line joins one dot per section; folds away on phones (see post.html). */
 .essay-toc { margin: 0 0 2.6rem; font-size: 0.98rem; }
-.essay-toc-title { color: var(--e-muted); font-size: 0.9rem; margin: 0 0 0.7rem; }
+.essay-toc summary {
+  color: var(--e-muted);
+  font-size: 0.9rem;
+  cursor: pointer;
+  list-style: none;
+  margin: 0 0 0.7rem;
+  width: max-content;
+}
+.essay-toc summary::-webkit-details-marker { display: none; }
+.essay-toc summary::after { content: " \25BE"; }            /* ▾ */
+.essay-toc:not([open]) summary::after { content: " \25B8"; } /* ▸ */
+.essay-toc:not([open]) summary { margin-bottom: 0; }
+.essay-toc summary:hover, .essay-toc summary:focus-visible { color: var(--e-accent); }
 .essay-toc ul { list-style: none; margin: 0; padding: 0; position: relative; }
 .essay-toc ul::before {                      /* the route */
   content: "";
@@ -277,7 +322,6 @@
 }
 .essay-toc li:first-child::before { background: var(--e-muted); }   /* start here */
 .essay-toc li:hover::before { border-color: var(--e-accent); background: var(--e-accent); }
-.essay-toc-min { color: var(--e-muted); font-size: 0.8rem; white-space: nowrap; }
 
 /* ---------- series box at the end ---------- */
 .essay-series {
@@ -294,9 +338,14 @@
 .essay-series-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; margin: 0; }
 .essay-series-nav .next { margin-left: auto; text-align: right; }
 
+/* ---------- subscribe / book-a-session block (styled like the notes) ---------- */
+.essay .essay-cta { margin-top: 2rem; }
+.essay .essay-cta p { margin: 0; }
+.essay .essay-cta p + p { margin-top: 0.5rem; }
+
 /* ---------- phones ---------- */
 @media (max-width: 575.98px) {
-  .essay { margin-top: 2rem; font-size: 1.05rem; }
+  .essay { margin-top: 2rem; font-size: 1rem; }
   .essay .kbox, .essay .krule, .essay blockquote { padding: 0.8rem 1rem; }
   .essay .kbars { gap: 8px; }
   .essay th, .essay td { padding: 0.5rem 0.5rem; }

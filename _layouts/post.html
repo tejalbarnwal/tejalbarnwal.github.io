@@ -5,7 +5,9 @@ layout: default
   Every blog post: a calm single-column essay (styles in assets/css/post.css).
   Front matter it uses (all optional): subtitle, read_time, comments,
   series (key in _data/series.yml; adds the series link, a contents box and the series box),
-  toc: true / false (show or hide the contents box; on by default for series posts).
+  toc: true / false (show or hide the contents list; on by default for series posts),
+  cta: false (hide the subscribe / booking block that ends every post;
+  its links are substack_url and booking_url in _config.yml).
 {%- endcomment -%}
 
 {%- assign series = nil -%}
@@ -31,12 +33,50 @@ layout: default
       inlineMath: [['\\(', '\\)']],
       displayMath: [['\\[', '\\]']],
       macros: { sgn: '\\operatorname{sign}' }
+    },
+    startup: {
+      // after typesetting:
+      //  1. glue an opening "(" / "[" to the formula after it, and closing punctuation
+      //     like ")." to the formula before it, so a bracket never sits alone at a line end;
+      //  2. let any inline formula wider than its column scroll on its own.
+      pageReady() {
+        return MathJax.startup.defaultPageReady().then(function () {
+          document.querySelectorAll(".essay mjx-container:not([display])").forEach(function (m) {
+            var before = m.previousSibling, after = m.nextSibling, open = "", close = "";
+            if (before && before.nodeType === 3) {
+              var o = before.data.match(/[(\[]+$/);
+              if (o) { open = o[0]; before.data = before.data.slice(0, -open.length); }
+            }
+            if (after && after.nodeType === 3) {
+              var c = after.data.match(/^[)\].,;:!?]+/);
+              if (c) { close = c[0]; after.data = after.data.slice(close.length); }
+            }
+            if (!open && !close) return;
+            var glue = document.createElement("span");
+            glue.className = "mjx-glue";
+            m.parentNode.insertBefore(glue, m);
+            if (open) glue.appendChild(document.createTextNode(open));
+            glue.appendChild(m);
+            if (close) glue.appendChild(document.createTextNode(close));
+          });
+          var mark = function () {
+            document.querySelectorAll(".essay mjx-container:not([display])").forEach(function (m) {
+              m.classList.remove("mjx-wide");
+              var box = m.parentElement;   // nearest block ancestor (skip <strong>, <em>, ...)
+              while (box && getComputedStyle(box).display.indexOf("inline") === 0) box = box.parentElement;
+              if (box && m.getBoundingClientRect().width > box.clientWidth) m.classList.add("mjx-wide");
+            });
+          };
+          mark();
+          var t; window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(mark, 150); });
+        });
+      }
     }
   };
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 
-<article class="essay col-lg-10 mx-auto">
+<article class="essay">
 
   <header class="essay-header">
     <h1 class="essay-title">{{ page.title }}</h1>
@@ -57,21 +97,24 @@ layout: default
   {%- if show_toc -%}
     {%- assign sections = content | split: '<h2' -%}
     {%- if sections.size > 2 %}
-  <nav class="essay-toc" aria-label="In this post">
-    <p class="essay-toc-title">In this post</p>
+  <details class="essay-toc" open>
+    <summary>In this post</summary>
     <ul>
       {%- for section in sections offset: 1 -%}
         {%- assign head = section | split: '</h2>' | first -%}
         {%- assign attrs = head | split: '>' | first -%}
         {%- assign id = attrs | split: 'id="' | last | split: '"' | first -%}
-        {%- assign text = head | remove_first: attrs | remove_first: '>' | strip_html | strip -%}
-        {%- comment -%} ~200 words a minute, rounded; under 150 words reads as "< 1 min" {%- endcomment -%}
-        {%- assign words = section | strip_html | number_of_words -%}
-        {%- if words < 150 -%}{%- assign mins = '&lt; 1' -%}{%- else -%}{%- assign mins = words | times: 1.0 | divided_by: 200 | round -%}{%- endif %}
-      <li><a href="#{{ id }}">{{ text }}</a><span class="essay-toc-min">{{ mins }} min</span></li>
+        {%- assign text = head | remove_first: attrs | remove_first: '>' | strip_html | strip %}
+      <li><a href="#{{ id }}">{{ text }}</a></li>
       {%- endfor %}
     </ul>
-  </nav>
+  </details>
+  <script>
+    // open on desktop, folded on phones (it stays open if scripts are off)
+    if (window.matchMedia("(max-width: 767.98px)").matches) {
+      document.currentScript.previousElementSibling.removeAttribute("open");
+    }
+  </script>
     {%- endif -%}
   {%- endif %}
 
@@ -102,6 +145,22 @@ layout: default
     </p>
   </aside>
   {%- endif %}
+
+  {%- unless page.cta == false %}
+  {%- comment -%} an empty string is still "true" in Liquid, so compare explicitly {%- endcomment -%}
+  {%- assign substack = site.substack_url | default: "" | strip -%}
+  {%- assign booking = site.booking_url | default: "" | strip -%}
+  {%- if substack != "" or booking != "" %}
+  <aside class="kbox essay-cta" aria-label="Keep in touch">
+    {%- if substack != "" %}
+    <p>Enjoyed this? Get the next part by email &rarr; <a href="{{ substack }}">Subscribe</a></p>
+    {%- endif %}
+    {%- if booking != "" %}
+    <p>Learning this for a course or a robotics project? &rarr; <a href="{{ booking }}">Book a session with me</a></p>
+    {%- endif %}
+  </aside>
+  {%- endif %}
+  {%- endunless %}
 
   {%- if page.comments %}
   <div class="pt-5">
