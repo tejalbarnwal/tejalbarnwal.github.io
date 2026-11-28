@@ -16,7 +16,7 @@ remote_theme        : YoussefRaafatNasry/portfolYOU
 
 ### End of every blog post (subscribe / book-a-session block) ###
 # Leave one empty ("") to hide that line; leave both empty to hide the block.
-substack_url        : ""
+substack_url        : "https://theradiantbee.substack.com/"
 booking_url         : ""
 
 

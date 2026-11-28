@@ -153,7 +153,7 @@ layout: default
   {%- if substack != "" or booking != "" %}
   <aside class="kbox essay-cta" aria-label="Keep in touch">
     {%- if substack != "" %}
-    <p>Enjoyed this? Get the next part by email &rarr; <a href="{{ substack }}">Subscribe</a></p>
+    <p>Enjoyed this? Get {% if series %}the next part{% else %}new posts{% endif %} by email &rarr; <a href="{{ substack }}">Subscribe</a></p>
     {%- endif %}
     {%- if booking != "" %}
     <p>Learning this for a course or a robotics project? &rarr; <a href="{{ booking }}">Book a session with me</a></p>
